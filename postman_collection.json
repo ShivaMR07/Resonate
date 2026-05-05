@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "Resonate Room Chat API",
+    "_postman_id": "a3e2b469-fbf4-4e16-a55f-f88ac7b3ac01",
+    "description": "Postman collection for room-based chat backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Signup",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/auth/signup", "host": ["{{baseUrl}}"], "path": ["api", "auth", "signup"] },
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}" }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] },
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"password123\"\n}" }
+      }
+    },
+    {
+      "name": "Profile - Get",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/profile", "host": ["{{baseUrl}}"], "path": ["api", "profile"] }
+      }
+    },
+    {
+      "name": "Profile - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/profile", "host": ["{{baseUrl}}"], "path": ["api", "profile"] },
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alice Updated\",\n  \"bio\": \"Updated bio\"\n}" }
+      }
+    },
+    {
+      "name": "Rooms - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/rooms", "host": ["{{baseUrl}}"], "path": ["api", "rooms"] }
+      }
+    },
+    {
+      "name": "Rooms - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/rooms", "host": ["{{baseUrl}}"], "path": ["api", "rooms"] },
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Backend Buddies\",\n  \"description\": \"Discuss APIs\"\n}" }
+      }
+    },
+    {
+      "name": "Rooms - Join",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/rooms/{{roomId}}/join",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "rooms", "{{roomId}}", "join"]
+        }
+      }
+    },
+    {
+      "name": "Rooms - Leave",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/rooms/{{roomId}}/leave",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "rooms", "{{roomId}}", "leave"]
+        }
+      }
+    },
+    {
+      "name": "Chat - Send Message",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/chat/{{roomId}}/messages",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "chat", "{{roomId}}", "messages"]
+        },
+        "body": { "mode": "raw", "raw": "{\n  \"text\": \"Hello room!\"\n}" }
+      }
+    },
+    {
+      "name": "Chat - Get Messages",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/chat/{{roomId}}/messages",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "chat", "{{roomId}}", "messages"]
+        }
+      }
+    },
+    {
+      "name": "Events - Get Room Events",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/events/{{roomId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "events", "{{roomId}}"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" },
+    { "key": "roomId", "value": "" }
+  ]
+}

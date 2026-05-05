@@ -1,0 +1,8 @@
+node_modules
+client/node_modules
+.env
+.env.local
+npm-debug.log*
+client/dist
+.DS_Store
+Thumbs.db
